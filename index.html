@@ -83,16 +83,12 @@
     box-shadow:0 4px 14px rgba(0,0,0,.55);white-space:nowrap}
   .knobtip:after{content:'';position:absolute;left:50%;top:99%;transform:translateX(-50%);
     border:7px solid transparent;border-top-color:#f0b429}
-  #expLabels{position:fixed;inset:0;pointer-events:none;display:none;z-index:9}
-  #expLines{position:absolute;inset:0;width:100%;height:100%}
-  .explabel{position:absolute;transform:translateY(-50%);background:rgba(10,14,20,.92);
-    border:1px solid #2a3644;border-radius:6px;padding:3px 8px;font-size:10px;font-weight:600;
-    color:#cfe0f0;white-space:nowrap;letter-spacing:.3px;max-width:42vw;overflow:hidden;
-    text-overflow:ellipsis}
-  .explabel.L{left:10px}
-  .explabel .ldot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;
+  .parttip{position:fixed;left:0;top:0;display:none;pointer-events:none;z-index:12;
+    transform:translate(-50%,-130%);background:rgba(10,14,20,.94);border:1px solid #3a4655;
+    border-radius:20px;padding:7px 14px;font-size:12.5px;font-weight:700;color:#e6edf3;
+    white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.55)}
+  .parttip .pdot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;
     vertical-align:-1px}
-  @media (max-width:640px){ .explabel{font-size:9px;padding:2px 5px;max-width:46vw} .explabel.L{left:6px} }
   .btn.info{display:none}
   @media (max-width:760px){
     .tag{display:none}
@@ -147,7 +143,7 @@
       of the old bib tap: fitting is one swap, servicing is one lid.
       Keys: <em>1</em> press &middot; <em>2</em> pull &middot;
       <em>&larr;/&rarr;</em> turn &middot; <em>L</em> lock &middot; <em>0</em> stop &middot;
-      <em>E</em> explode the model to see every part</div>
+      <em>E</em> explode the model - tap any part to see its name</div>
     <button id="coachOk">GOT IT - LET ME TRY</button>
   </div>
 </div>
@@ -212,8 +208,9 @@
   <button class="deckbtn stop2" id="deckStop" disabled><span class="ic">&#9632;</span><b>STOP</b><small>close now</small></button>
 </div>
 <div class="knobtip" id="knobTip">PRESS &middot; PULL &middot; TURN the top knob</div>
-<div class="hint"><b>TURN</b> sets the limit only - <b>PRESS</b> for a quick rinse - <b>PULL</b> for a 3-min wash - turn back to zero to <b>lock</b> - <b>E</b> / <b>EXPLODE</b> pulls the model apart so you can see every part. It always ends closed.</div>
+<div class="hint"><b>TURN</b> sets the limit only - <b>PRESS</b> for a quick rinse - <b>PULL</b> for a 3-min wash - turn back to zero to <b>lock</b> - <b>E</b> / <b>EXPLODE</b> pulls the model apart - tap any part to see its name. It always ends closed.</div>
 <div class="draglabel" id="dragLabel">TURN: 50%</div>
+<div class="parttip" id="partTip"><span class="pdot" id="partTipDot"></span><span id="partTipText"></span></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -338,8 +335,10 @@ waterFloor.rotation.x=-Math.PI/2; waterFloor.position.set(0,0.1,-16); scene.add(
    Water: wall outlet -> G1/2 male thread -> inlet arm -> up into the body. */
 
 /* ------- the tap: screws onto the WALL outlet like the bib tap it replaces -------
-   wall flange -> horizontal inlet arm (just a water pipe) -> body drum
-   with the whole mechanism inside -> spout drops down over the basin. */
+   Shaped after the user's photos: wall flange -> hex spanner flats -> chunky
+   body barrel with a rounded CROSS handle on top -> spout leaves the front of
+   the body at mid height, runs level, then hooks straight down over the basin
+   -> small aerator nozzle at the tip. */
 var TAPZ=-26.2;                                  // flange lands on the wall face (-34)
 var tap=new THREE.Group(); tap.position.set(0,0,TAPZ); scene.add(tap);
 
@@ -351,48 +350,60 @@ var tailInsert=new THREE.Mesh(new THREE.CylinderGeometry(1.12,1.12,0.8,20),M.bra
 tailInsert.rotation.x=Math.PI/2; tailInsert.position.set(0,12.9,-6.6); tap.add(tailInsert); // brass insert epoxied in the arm rear
 var shank=new THREE.Mesh(new THREE.CylinderGeometry(1.4,1.5,6.8,28),M.chrome);
 shank.rotation.x=Math.PI/2; shank.position.set(0,12.9,-3.6); tap.add(shank);       // INLET ARM - water only, nothing else
-var head=new THREE.Mesh(new THREE.CylinderGeometry(3.1,2.5,6.2,36),M.chrome);
+var hexGeo=new THREE.CylinderGeometry(2.05,2.05,1.0,6);
+hexGeo.rotateX(Math.PI/2); hexGeo.rotateZ(Math.PI/6);            // axis along z, flat face up
+var hexNut=new THREE.Mesh(hexGeo,M.chrome);
+hexNut.position.set(0,12.9,-0.15); tap.add(hexNut);              // spanner flats where the arm meets the body
+
+var head=new THREE.Mesh(new THREE.CylinderGeometry(2.85,3.15,7.2,36),M.chrome);
 head.position.y=17.0; tap.add(head);                             // 13.4 .. 20.6  the whole mechanism lives in here
+var bodySeam=new THREE.Mesh(new THREE.TorusGeometry(2.72,0.28,12,40),M.chrome);
+bodySeam.rotation.x=Math.PI/2; bodySeam.position.y=20.3; tap.add(bodySeam);      // casting shoulder under the lid
 var headCap=new THREE.Mesh(new THREE.CylinderGeometry(3.25,3.1,0.4,36),M.chrome);
 headCap.position.y=20.8; tap.add(headCap);                       // 20.6 .. 21.0  service lid
 
-// spout: leaves the body high at the front and drops straight down, like a bib tap
+// spout: leaves the body front at mid height, runs level, hooks down - bib-tap nose
 var spoutCurve=new THREE.CatmullRomCurve3([
-  new THREE.Vector3(0,19.2,1.8),
-  new THREE.Vector3(0,20.0,3.6),
-  new THREE.Vector3(0,19.3,6.0),
-  new THREE.Vector3(0,16.6,8.3),
-  new THREE.Vector3(0,13.2,9.2),
+  new THREE.Vector3(0,16.5,2.6),
+  new THREE.Vector3(0,16.55,4.2),
+  new THREE.Vector3(0,16.15,6.2),
+  new THREE.Vector3(0,14.7,7.9),
+  new THREE.Vector3(0,12.2,9.05),
   new THREE.Vector3(0,10.9,9.3)
 ]);
-var spoutTube=new THREE.Mesh(new THREE.TubeGeometry(spoutCurve,40,0.92,16,false),M.chrome);
+var spoutTube=new THREE.Mesh(new THREE.TubeGeometry(spoutCurve,44,1.05,18,false),M.chrome);
 tap.add(spoutTube);
-var aerRing=new THREE.Mesh(new THREE.CylinderGeometry(1.0,0.85,0.55,20),M.chrome);
-aerRing.position.set(0,10.5,9.3); tap.add(aerRing);
+var spoutCollar=new THREE.Mesh(new THREE.CylinderGeometry(1.35,1.5,1.0,20),M.chrome);
+spoutCollar.rotation.x=Math.PI/2; spoutCollar.position.set(0,16.5,2.9); tap.add(spoutCollar); // cast root where the spout leaves the body
+var aerRing=new THREE.Mesh(new THREE.CylinderGeometry(1.12,0.85,0.9,20),M.chrome);
+aerRing.position.set(0,10.48,9.3); tap.add(aerRing);             // small nozzle at the tip, like the photos
 
-// the one control - a round knob on top of the tap head
+// the one control - a rounded CROSS handle on top, like the bib tap in the photo
 var knob=new THREE.Group(); knob.position.set(0,21.0,0); tap.add(knob);
-var collar=new THREE.Mesh(new THREE.CylinderGeometry(1.95,2.1,0.55,32),M.chrome);
-collar.position.y=0.27; knob.add(collar);
-var dome=new THREE.Mesh(new THREE.SphereGeometry(1.9,32,18,0,Math.PI*2,0,Math.PI/2),M.chrome);
-dome.position.y=0.6; knob.add(dome);
-for(var rib=0;rib<10;rib++){
-  var ra=rib/10*Math.PI*2;
-  var rb=new THREE.Mesh(new THREE.BoxGeometry(0.16,0.85,0.28),M.chrome);
-  rb.position.set(Math.cos(ra)*1.83,0.6,Math.sin(ra)*1.83);
-  rb.rotation.y=-ra; knob.add(rb);
-}
-var marker=new THREE.Mesh(new THREE.BoxGeometry(1.5,0.16,0.42),
+var kstem=new THREE.Mesh(new THREE.CylinderGeometry(0.62,0.72,1.7,16),M.chrome);
+kstem.position.y=0.85; knob.add(kstem);
+var hub=new THREE.Mesh(new THREE.CylinderGeometry(1.02,1.15,0.6,24),M.chrome);
+hub.position.y=1.85; knob.add(hub);
+var hubDome=new THREE.Mesh(new THREE.SphereGeometry(1.02,24,14,0,Math.PI*2,0,Math.PI/2),M.chrome);
+hubDome.scale.set(1,0.5,1); hubDome.position.y=2.12; knob.add(hubDome);
+var marker=new THREE.Mesh(new THREE.CylinderGeometry(0.42,0.42,0.14,18),
   new THREE.MeshStandardMaterial({color:0xf85149,roughness:0.4}));
-marker.position.y=2.42; knob.add(marker);
-var kstem=new THREE.Mesh(new THREE.CylinderGeometry(0.72,0.72,1.9,14),M.chrome);
-kstem.position.y=-1.15; knob.add(kstem);
-var hit=new THREE.Mesh(new THREE.SphereGeometry(2.45,12,10),
+marker.position.y=2.72; knob.add(marker);                        // red index dot on the hub
+var lobes=[];
+for(var lob=0;lob<4;lob++){
+  var la=lob/4*Math.PI*2;
+  var lobe=new THREE.Mesh(new THREE.SphereGeometry(1,22,16),M.chrome);
+  lobe.scale.set(1.62,0.5,0.6);
+  lobe.rotation.y=-la;
+  lobe.position.set(Math.cos(la)*2.2,2.3,Math.sin(la)*2.2);
+  knob.add(lobe); lobes.push(lobe);
+}
+var hit=new THREE.Mesh(new THREE.SphereGeometry(3.5,14,10),
   new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}));
-hit.position.y=1.0; knob.add(hit);
+hit.position.y=2.0; knob.add(hit);
 
-var housings=[flange,shank,head,headCap,spoutTube,aerRing,collar,dome,marker,kstem,tail];
-for(var hr=0;hr<10;hr++) housings.push(knob.children[4+hr]);      // ribs ghost too
+var housings=[flange,shank,head,bodySeam,headCap,spoutTube,spoutCollar,aerRing,hexNut,kstem,hub,hubDome,marker,tail];
+for(var hr=0;hr<lobes.length;hr++) housings.push(lobes[hr]);      // lobes ghost too
 
 /* -------- internal mechanism (ghost view): ONE head cartridge -------- */
 var mech=new THREE.Group(); tap.add(mech);
@@ -476,6 +487,9 @@ var EXP=[                                        // [obj, dx, dy, dz]
   [dashBody,   -4.2,  1.4, 0.0],
   [washBody,    4.2, -0.5, 0.0],
   [latch,      -3.0,  5.2, 0.0],
+  [hexNut,      0, -1.7,  0.8],
+  [bodySeam,    0,  1.2,  1.2],
+  [spoutCollar, 0,  2.0,  3.4],
   [headCap,     0,  6.5,  0.0]
 ];
 EXP.forEach(function(p){
@@ -484,43 +498,53 @@ EXP.forEach(function(p){
   p[0].userData.ez0=p[0].position.z;
 });
 
-/* Labels live in ONE column on the left screen edge (like an engineering
-   exploded diagram) with thin leader lines drawn to each part - so a label
-   can never sit on top of the model and hide it. */
-var expGrp=document.createElement('div'); expGrp.id='expLabels'; document.body.appendChild(expGrp);
-var SVGNS='http://www.w3.org/2000/svg';
-var expSvg=document.createElementNS(SVGNS,'svg'); expSvg.id='expLines'; expGrp.appendChild(expSvg);
-var expLabels=[
-  {t:'KNOB - press / pull / turn',         c:'#d8dde2', o:knob,       dy:3.8},
-  {t:'SERVICE LID - 3 screws',             c:'#d8dde2', o:headCap,    dy:3.0},
-  {t:'SPOUT + AERATOR',                    c:'#d8dde2', o:spoutTube,  dy:2.6},
-  {t:'BODY DRUM - the cartridge',          c:'#d8dde2', o:head,       dy:2.8},
-  {t:'POPPET + SPRING - the valve',        c:'#aab3bd', o:poppet,     dy:2.6},
-  {t:'SHORT DASHPOT - 8 s rinse',          c:'#d4a017', o:dashBody,   dy:2.0},
-  {t:'LONG DASHPOT - 3 min wash',          c:'#b98a2f', o:washBody,   dy:2.4},
-  {t:'LATCH - holds the wash open',        c:'#cc4444', o:latch,      dy:2.0},
-  {t:'FLOW LIMITER - your turn',           c:'#2f8f83', o:limiter,    dy:0.6},
-  {t:'DRIVE SHAFT - turn only',            c:'#aab3bd', o:driveShaft, dy:-1.8},
-  {t:'RISER - water up into the drum',     c:'#8fa0b5', o:waterway,   dy:-1.6},
-  {t:'INLET ARM - just a water pipe',      c:'#8fa0b5', o:shank,      dy:-2.6},
-  {t:'WALL FLANGE - covers the joint',     c:'#b08d57', o:flange,     dy:1.4},
-  {t:'BRASS INSERT - G1/2 male thread',    c:'#b08d57', o:tailInsert, dy:-1.6},
-  {t:'SCREWS INTO THE WALL OUTLET',        c:'#b08d57', o:tail,       dy:1.0}
+/* Part names without any leader lines: the exploded view stays clean, and the
+   name of a part only appears when the user taps that part - a small chip
+   floats next to it for a few seconds, then fades away. */
+var partLabels=[
+  {t:'KNOB - press / pull / turn',       c:'#d8dde2', hit:[knob],                 dy:4.9},
+  {t:'SERVICE LID - 3 screws',           c:'#d8dde2', hit:[headCap],              dy:4.0},
+  {t:'SPOUT + AERATOR',                  c:'#d8dde2', hit:[spoutTube,aerRing,spoutCollar], dy:2.6},
+  {t:'BODY DRUM - the cartridge',        c:'#d8dde2', hit:[head,bodySeam],        dy:0.5},
+  {t:'POPPET + STEM - the valve',        c:'#aab3bd', hit:[poppet,seat,closeSpring], dy:2.8},
+  {t:'SHORT DASHPOT - 8 s rinse',        c:'#d4a017', hit:[dashBody,dashPlunger], dy:2.2},
+  {t:'LONG DASHPOT - 3 min wash',        c:'#b98a2f', hit:[washBody,washPlunger], dy:2.6},
+  {t:'LATCH - holds the wash open',      c:'#cc4444', hit:[latch],                dy:2.2},
+  {t:'FLOW LIMITER - your turn',         c:'#2f8f83', hit:[limiter,limSeat],      dy:2.2},
+  {t:'DRIVE SHAFT - turn only',          c:'#aab3bd', hit:[driveShaft],           dy:3.6},
+  {t:'RISER - water up into the drum',   c:'#8fa0b5', hit:[waterway],             dy:1.8},
+  {t:'INLET ARM - just a water pipe',    c:'#8fa0b5', hit:[shank,tailWater,hexNut], dy:2.6},
+  {t:'WALL FLANGE - covers the joint',   c:'#b08d57', hit:[flange],               dy:2.8},
+  {t:'BRASS INSERT - G1/2 male thread',  c:'#b08d57', hit:[tailInsert],           dy:2.0},
+  {t:'SCREWS INTO THE WALL OUTLET',      c:'#b08d57', hit:[tail],                 dy:2.2}
 ];
-expLabels.forEach(function(L){
-  var d=document.createElement('div'); d.className='explabel L'; L.el=d;
-  d.innerHTML='<span class="ldot" style="background:'+L.c+'"></span>'+L.t;
-  expGrp.appendChild(d);
-  L.line=document.createElementNS(SVGNS,'line');
-  L.line.setAttribute('stroke',L.c); L.line.setAttribute('stroke-opacity','0.72');
-  L.line.setAttribute('stroke-width','1');
-  expSvg.appendChild(L.line);
-  L.dot=document.createElementNS(SVGNS,'circle');
-  L.dot.setAttribute('r','2.6'); L.dot.setAttribute('fill',L.c);
-  expSvg.appendChild(L.dot);
-  L.w=0; L.ly=0;
-});
-var expLastW=0, expLastH=0, legendEl=document.getElementById('legend');
+var partTipEl=document.getElementById('partTip'),
+    partTipText=document.getElementById('partTipText'),
+    partTipDot=document.getElementById('partTipDot'),
+    legendEl=document.getElementById('legend');
+var activePart=null;                              // {L, until} - the chip fades after a few seconds
+function positionPartTip(){
+  if(!activePart||!partTipEl) return;
+  var A=activePart.L;
+  A.hit[0].updateWorldMatrix(true,false);
+  tipV.set(0,A.dy,0); A.hit[0].localToWorld(tipV); tipV.project(camera);
+  partTipEl.style.left=((tipV.x*0.5+0.5)*window.innerWidth)+'px';
+  partTipEl.style.top=((-tipV.y*0.5+0.5)*window.innerHeight)+'px';
+  partTipEl.style.display='block';
+}
+function showPartLabel(L){
+  if(!partTipEl) return;
+  partTipText.textContent=L.t;
+  partTipDot.style.background=L.c;
+  activePart={L:L,until:(tGlobal||0)+3.4};
+  positionPartTip();                               // show it on the very click, not a frame later
+}
+function showPartLabelByName(name){
+  for(var i=0;i<partLabels.length;i++){
+    if(partLabels[i].t===name){ showPartLabel(partLabels[i]); return true; }
+  }
+  return false;
+}
 
 /* On phones the info panel would cover the whole screen (and the exploded
    model), so it hides behind an INFO button; on desktop it just steps aside
@@ -540,15 +564,16 @@ function setExplode(on){
   b.textContent='EXPLODE: '+(on?'ON':'OFF');
   b.classList.toggle('on',on);
   if(on&&!S.xray){ S.xray=true; applyXray(); }   // ghost shell so the parts stay visible
+  if(on){ flashTip('TAP ANY PART TO SEE ITS NAME'); }
 }
 
 
 /* ---------------- water stream ---------------- */
 var streamGrp=new THREE.Group(); scene.add(streamGrp);
 var stream=new THREE.Mesh(new THREE.CylinderGeometry(0.55,0.68,9.8,16,1,true),M.water);
-stream.position.set(0,5.3,-16.9); streamGrp.add(stream);       // under the aerator (z 9.3 + TAPZ)
+stream.position.set(0,5.1,-16.9); streamGrp.add(stream);       // under the aerator mouth (z 9.3 + TAPZ)
 var core=new THREE.Mesh(new THREE.CylinderGeometry(0.34,0.44,9.8,12,1,true),M.waterCore);
-core.position.set(0,5.3,-16.9); streamGrp.add(core);
+core.position.set(0,5.1,-16.9); streamGrp.add(core);
 var ripples=[];
 for(var ri=0;ri<3;ri++){
   var ring=new THREE.Mesh(new THREE.TorusGeometry(0.8,0.06,8,30),M.water);
@@ -703,6 +728,18 @@ function pickKnob(ev){
   ray.setFromCamera(mouse,camera);
   return ray.intersectObjects(knob.children,false).length>0;
 }
+function pickPartAt(px,py){                       // which named part sits under this click
+  var rect=renderer.domElement.getBoundingClientRect();
+  mouse.x=((px-rect.left)/rect.width)*2-1;
+  mouse.y=-((py-rect.top)/rect.height)*2+1;
+  ray.setFromCamera(mouse,camera);
+  var best=null,bd=1e9;
+  partLabels.forEach(function(L){
+    var hits=ray.intersectObjects(L.hit,true);
+    if(hits.length&&hits[0].distance<bd){ bd=hits[0].distance; best=L; }
+  });
+  return best;
+}
 renderer.domElement.addEventListener('pointerdown',function(ev){
   ac(); moved=false;
   if(pickKnob(ev)){
@@ -750,10 +787,15 @@ window.addEventListener('pointermove',function(ev){
   }
 });
 window.addEventListener('pointerup',function(){
-  if(drag&&drag.mode==='knob'){
-    document.getElementById('dragLabel').style.display='none';
-    releaseHold();
-    if(!moved&&!drag.consumed){ startRinse(false); }   // simple click = press rinse / stop
+  if(drag){
+    if(drag.mode==='knob'){
+      document.getElementById('dragLabel').style.display='none';
+      releaseHold();
+      if(!moved&&!drag.consumed){ startRinse(false); showPartLabel(partLabels[0]); }  // click = press rinse + name the part
+    }else if(!moved){
+      var PL=pickPartAt(drag.sx,drag.sy);            // plain click on the model: name that part
+      if(PL) showPartLabel(PL);
+    }
   }
   drag=null;
 });
@@ -860,39 +902,15 @@ function animate(now){
     pulseRing.scale.set(pk,pk,1);
     pulseRing.material.opacity=0.45+0.32*(0.5+0.5*Math.sin(tGlobal*4.2));
   }
-  // exploded-part labels: left-edge legend + leader lines (never covers the model)
+  // ghost legend + mobile panel
   var showExp=S.explode>0.55;
-  expGrp.style.display=showExp?'block':'none';
   if(legendEl) legendEl.style.display=(S.xray&&!showExp)?'block':'none';
   applyPanel();
-  if(showExp){
-    var W=window.innerWidth, H=window.innerHeight, TOP=58, BOT=46, GAP=26;
-    if(W!==expLastW||H!==expLastH){                       // re-measure label widths on resize
-      expLabels.forEach(function(L){ L.w=L.el.offsetWidth; });
-      expLastW=W; expLastH=H;
-    }
-    expLabels.forEach(function(L){                        // project each anchor to screen
-      L.o.updateWorldMatrix(true,false);
-      tipV.set(0,L.dy,0); L.o.localToWorld(tipV); tipV.project(camera);
-      L.ax=(tipV.x*0.5+0.5)*W; L.ay=(-tipV.y*0.5+0.5)*H;
-    });
-    var list=expLabels.slice().sort(function(a,b){return a.ay-b.ay;});
-    list[0].ly=Math.max(TOP,Math.min(H-BOT,list[0].ay));  // stack with minimum spacing
-    for(var li=1;li<list.length;li++) list[li].ly=Math.max(list[li].ay,list[li-1].ly+GAP);
-    if(list[list.length-1].ly>H-BOT){                     // overflow: shift the stack up
-      var sh=list[list.length-1].ly-(H-BOT);
-      for(var lj=list.length-1;lj>=0;lj--){
-        list[lj].ly=Math.max(TOP,list[lj].ly-sh);
-        if(lj<list.length-1&&list[lj].ly>list[lj+1].ly-GAP) list[lj].ly=list[lj+1].ly-GAP;
-      }
-    }
-    list.forEach(function(L){
-      L.el.style.top=L.ly+'px';
-      var ex=10+L.w+6;
-      L.line.setAttribute('x1',L.ax); L.line.setAttribute('y1',L.ay);
-      L.line.setAttribute('x2',ex);  L.line.setAttribute('y2',L.ly);
-      L.dot.setAttribute('cx',L.ax); L.dot.setAttribute('cy',L.ay);
-    });
+  // part-name chip: floats above the part the user last tapped, then fades out
+  if(activePart&&tGlobal>activePart.until){ activePart=null; }
+  if(activePart){ positionPartTip(); }
+  else if(partTipEl){
+    partTipEl.style.display='none';
   }
   var tip=document.getElementById('knobTip');
   if(tip){
@@ -930,6 +948,8 @@ uiStatus();
 window.APP={S:S,startRinse:startRinse,startWash:startWash,setTurn:setTurn,
             lockAll:lockAll,closeAll:closeAll,flowNow:flowNow,releaseHold:releaseHold,
             setExplode:setExplode,
+            partNames:partLabels.map(function(L){return L.t;}),
+            showPartLabelByName:showPartLabelByName,
             view:function(th,ph,r){ if(th!==undefined)camT.theta=th*Math.PI/180;
               if(ph!==undefined)camT.phi=ph; if(r!==undefined)camT.r=r; placeCam(); },
             camT:camT, camera:camera, tap:tap,

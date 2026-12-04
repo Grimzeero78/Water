@@ -1,9 +1,9 @@
 # 01 - How TapTamer Works
 
 > Open the simulator and press **E** (or the **EXPLODE: ON** button) to pull the
-> model apart while you read this. Every part gets a named callout pinned to the
-> screen edge with a thin leader line pointing at the part - the labels never
-> sit on top of the model, so nothing hides anything.
+> model apart while you read this. The exploded view stays clean - nothing is
+> pinned over it. **Tap any part** and a small chip with its name floats next
+> to it for a few seconds, then fades away.
 
 ![Exploded view - front](images/exploded-front.png)
 
