@@ -336,9 +336,9 @@ waterFloor.rotation.x=-Math.PI/2; waterFloor.position.set(0,0.1,-16); scene.add(
 
 /* ------- the tap: screws onto the WALL outlet like the bib tap it replaces -------
    Shaped after the user's photos: wall flange -> hex spanner flats -> chunky
-   body barrel with a rounded CROSS handle on top -> spout leaves the front of
-   the body at mid height, runs level, then hooks straight down over the basin
-   -> small aerator nozzle at the tip. */
+   body barrel with a rounded CROSS handle on top -> SHORT cast nose in front:
+   the spout runs level for a moment and tips down just enough to clear the
+   basin -> small aerator at the tip. No long pipe hanging down the front. */
 var TAPZ=-26.2;                                  // flange lands on the wall face (-34)
 var tap=new THREE.Group(); tap.position.set(0,0,TAPZ); scene.add(tap);
 
@@ -362,21 +362,22 @@ bodySeam.rotation.x=Math.PI/2; bodySeam.position.y=20.3; tap.add(bodySeam);     
 var headCap=new THREE.Mesh(new THREE.CylinderGeometry(3.25,3.1,0.4,36),M.chrome);
 headCap.position.y=20.8; tap.add(headCap);                       // 20.6 .. 21.0  service lid
 
-// spout: leaves the body front at mid height, runs level, hooks down - bib-tap nose
+// spout: a small cast nose - leaves the body front at mid height, runs level,
+// then tips down just enough to clear the basin (user: no long pipe in front)
 var spoutCurve=new THREE.CatmullRomCurve3([
   new THREE.Vector3(0,16.5,2.6),
-  new THREE.Vector3(0,16.55,4.2),
-  new THREE.Vector3(0,16.15,6.2),
-  new THREE.Vector3(0,14.7,7.9),
-  new THREE.Vector3(0,12.2,9.05),
-  new THREE.Vector3(0,10.9,9.3)
+  new THREE.Vector3(0,16.45,4.0),
+  new THREE.Vector3(0,16.1,5.5),
+  new THREE.Vector3(0,15.4,6.55),
+  new THREE.Vector3(0,14.6,7.3),
+  new THREE.Vector3(0,13.9,7.45)
 ]);
-var spoutTube=new THREE.Mesh(new THREE.TubeGeometry(spoutCurve,44,1.05,18,false),M.chrome);
+var spoutTube=new THREE.Mesh(new THREE.TubeGeometry(spoutCurve,44,1.0,18,false),M.chrome);
 tap.add(spoutTube);
 var spoutCollar=new THREE.Mesh(new THREE.CylinderGeometry(1.35,1.5,1.0,20),M.chrome);
 spoutCollar.rotation.x=Math.PI/2; spoutCollar.position.set(0,16.5,2.9); tap.add(spoutCollar); // cast root where the spout leaves the body
-var aerRing=new THREE.Mesh(new THREE.CylinderGeometry(1.12,0.85,0.9,20),M.chrome);
-aerRing.position.set(0,10.48,9.3); tap.add(aerRing);             // small nozzle at the tip, like the photos
+var aerRing=new THREE.Mesh(new THREE.CylinderGeometry(1.05,0.8,0.9,20),M.chrome);
+aerRing.position.set(0,13.45,7.48); tap.add(aerRing);            // small nozzle at the tip
 
 // the one control - a rounded CROSS handle on top, like the bib tap in the photo
 var knob=new THREE.Group(); knob.position.set(0,21.0,0); tap.add(knob);
@@ -570,14 +571,18 @@ function setExplode(on){
 
 /* ---------------- water stream ---------------- */
 var streamGrp=new THREE.Group(); scene.add(streamGrp);
-var stream=new THREE.Mesh(new THREE.CylinderGeometry(0.55,0.68,9.8,16,1,true),M.water);
-stream.position.set(0,5.1,-16.9); streamGrp.add(stream);       // under the aerator mouth (z 9.3 + TAPZ)
-var core=new THREE.Mesh(new THREE.CylinderGeometry(0.34,0.44,9.8,12,1,true),M.waterCore);
-core.position.set(0,5.1,-16.9); streamGrp.add(core);
+/* the column is anchored at the aerator mouth (local y 0 = mouth, z 7.48 +
+   TAPZ): scaling y grows the water DOWN from the nozzle, like a real flow. */
+var streamGeo=new THREE.CylinderGeometry(0.55,0.68,12.6,16,1,true); streamGeo.translate(0,-6.3,0);
+var stream=new THREE.Mesh(streamGeo,M.water);
+stream.position.set(0,12.8,-18.7); streamGrp.add(stream);       // top sits right under the aerator mouth
+var coreGeo=new THREE.CylinderGeometry(0.34,0.44,12.6,12,1,true); coreGeo.translate(0,-6.3,0);
+var core=new THREE.Mesh(coreGeo,M.waterCore);
+core.position.set(0,12.8,-18.7); streamGrp.add(core);
 var ripples=[];
 for(var ri=0;ri<3;ri++){
   var ring=new THREE.Mesh(new THREE.TorusGeometry(0.8,0.06,8,30),M.water);
-  ring.rotation.x=Math.PI/2; ring.position.set(0,0.35,-16.9); ring.userData.ph=ri/3; streamGrp.add(ring); ripples.push(ring);
+  ring.rotation.x=Math.PI/2; ring.position.set(0,0.35,-18.7); ring.userData.ph=ri/3; streamGrp.add(ring); ripples.push(ring);
 }
 streamGrp.visible=false;
 
