@@ -7,7 +7,7 @@
 - **Pull** the knob up — a 3-minute wash that bleeds itself shut at zero.
 - **Turn fully back to zero** — the tap is *locked*: even pressing gives nothing.
 
-Two valves sit **in series** inside **one compact head cartridge** on top of the tap (the knob is only the handle). The column below is a **plain water tube — nothing goes inside it**. Your turn only sets a limit, a spring poppet decides if any water passes, and two oil dashpots (the same idea as a door closer) time the auto-close. No battery, no electronics, no dial, no clockwork — and **no combination of knob positions can leave the water running**.
+Two valves sit **in series** inside **one compact body cartridge** (the knob is only the handle). The inlet arm from the wall is a **plain water tube — nothing goes inside it**. Your turn only sets a limit, a spring poppet decides if any water passes, and two oil dashpots (the same idea as a door closer) time the auto-close. No battery, no electronics, no dial, no clockwork — and **no combination of knob positions can leave the water running**.
 
 ![TapTamer, washing at a 7.6 L/min limit](screenshot.png)
 
@@ -22,7 +22,7 @@ In the simulator: **drag the knob sideways** (or use the slider) to set the limi
 **drag up** for the 3-minute wash. Keys: `1` press · `2` pull · `←/→` turn ·
 `L` lock · `0` stop · **`E` EXPLODE** — pulls the whole model apart so you can
 see every part with labelled callouts. Ghost view (default) shows the water
-coming **from the wall** (supply pipe → angle valve → braided hose → G1/2 tail),
+coming **from the wall** (wall outlet → brass G1/2 male insert → inlet arm → up into the body),
 and the limiter, poppet, both dashpots and the latch working inside the head.
 Buttons: PRESS / PULL / LOCK / STOP / EXPLODE.
 
@@ -56,7 +56,7 @@ this repo at all):
 
 ## How it works (pure mechanics)
 
-Everything is packed into **one head cartridge** on top of a plain column — like the
+Everything is packed into **one body cartridge** at the end of a plain inlet arm — like the
 inside of a clock, except there is no clockwork: just valves, springs and oil dashpots.
 
 ![Turn = limit only · Press = 8 s rinse · Pull = 3 min wash · Always ends closed](guide-assets/d2_cycle.png)
@@ -76,14 +76,13 @@ inside of a clock, except there is no clockwork: just valves, springs and oil da
 
 ## Fitting on your tap
 
-TapTamer is a **complete replacement tap**, not a bolt-on. Water reaches it the
-same way it reaches your current tap: **wall supply → isolating (angle) valve →
-braided flexible hose → G1/2 tail** through the basin hole, clamped from below by
-a top-hat washer and a brass back-nut. Because the whole mechanism is one head
-cartridge and the column is a plain pipe, there is nothing to thread into down
-the body: isolate at the angle valve, undo the back-nut, lift the old tap out,
-PTFE tape on the 1/2" tail, drop TapTamer through the same basin hole, tighten
-the back-nut, connect the hose. **Servicing is one job too** — undo three lid
+TapTamer is a **complete replacement wall tap**, not a bolt-on. Water reaches it
+the same way it reaches your current bib tap: **wall outlet → brass G1/2 male
+insert → inlet arm → body** — one threaded joint on the wall, covered by the
+flange ring. Because the whole mechanism is one body cartridge and the arm is a
+plain pipe, there is nothing to thread into anywhere else: close the stop-cock,
+unscrew the old bib tap, PTFE tape on the insert, screw TapTamer on, point the
+spout down, open the stop-cock. **Servicing is one job too** — undo three lid
 screws and the entire cartridge lifts out for the bench. Nothing sticks onto
 a pipe, nothing wires in, nothing to charge.
 

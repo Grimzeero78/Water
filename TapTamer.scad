@@ -1,7 +1,8 @@
 // ============================================================
-//  TapTamer  -  Normal-looking self-closing tap  (V6)
-//  A pillar tap with a PLAIN column: the whole mechanism lives
-//  in ONE compact head cartridge on top. Nothing down the pipe.
+//  TapTamer  -  Normal-looking self-closing WALL tap  (V7)
+//  Screws onto the wall outlet like the bib tap it replaces:
+//  wall flange -> horizontal inlet arm (just a water tube) ->
+//  one drum with the whole mechanism inside -> drop spout.
 //  ONE knob on top:  TURN = flow limit only (never opens water),
 //  PRESS = ~8 s self-closing rinse,  PULL = ~3 min wash,
 //  TURN to zero = lock.  Two valves in series + two oil dashpots.
@@ -15,28 +16,28 @@
 /* ---------- PARAMETERS ---------- */
 mode        = "assembled";   // assembled | exploded | printbed
 
-// tap fitting (basin / sink mounting, like any pillar tap)
-tail_thread = "G1/2";        // 1/2" BSP tail through the basin hole
-tail_d      = 20;            // turned down from stock or brass insert
-tail_len    = 45;            // reaches through basin hole + back-nut
-backnut_d   = 30;
+// wall connection (like any bib tap: screws onto the wall outlet)
+tail_thread = "G1/2";        // 1/2" BSP male - a brass insert epoxied in the arm rear
+tail_d      = 20;            // brass insert OD (bed bore 19 mm)
+bed_len     = 16;            // epoxy bed depth inside the arm rear
+arm_z       = 130;           // arm axis height (drum base is z 140)
+arm_len     = 70;            // drum axis to the wall face - EMPTY, water only
+arm_d0      = 29;            // arm OD at the wall
+arm_d1      = 27;            // arm OD at the drum
+arm_bore    = 13;            // water bore through the arm + riser
 
-// plain column - just a water tube, nothing inside it
-flange_d    = 64;
-flange_t    = 8;
-shank_d0    = 34;            // bottom of column
-shank_d1    = 32;            // top of column
-shank_len   = 132;           // z 8 .. 140  EMPTY
-col_bore    = 16;
+// wall flange (escutcheon ring covering the joint)
+flange_d    = 56;
+flange_t    = 6;
 
-// mechanism head - ONE cartridge, z 140 .. 204
+// mechanism drum - ONE cartridge, z 140 .. 204 (same frame as ever)
 head_d      = 54;            // drum OD
-head_base   = 8;             // solid base: limiter seat floor
+head_base   = 8;             // solid base: limiter seat floor + riser
 head_h      = 64;
 head_cap_h  = 4;             // service lid, z 200 .. 204
 chamber_d   = 44;            // z 148 .. 200
 
-// gooseneck spout (leaves the head high, under the lid)
+// drop spout (leaves the drum high at the front, points down over the basin)
 spout_od    = 19;
 spout_id    = 12;
 
@@ -67,31 +68,30 @@ orifice_long  = 1.1;
 $fn = 72;
 
 /* ---------- MODULES ---------- */
-module wet_body() {                     // 1 - tail + flange + PLAIN column + head drum + spout
+module wet_body() {                     // 1 - wall flange + inlet arm + drum + drop spout
   difference() {
     union() {
-      translate([0,0,-tail_len]) tail_boss();                        // G1/2 tail
-      cylinder(d = flange_d, h = flange_t);                          // base flange
-      translate([0,0,flange_t])
-        cylinder(d1 = shank_d0, d2 = shank_d1, h = shank_len);       // PLAIN column
-      translate([0,0,flange_t+shank_len])
-        cylinder(d = head_d, h = head_h);                            // head drum
-      translate([0,0,0]) spout_shell();                              // gooseneck
+      translate([-73,0,arm_z]) rotate([0,90,0]) wall_flange();     // escutcheon ring
+      translate([-arm_len,0,arm_z]) rotate([0,90,0])
+        cylinder(d1 = arm_d0, d2 = arm_d1, h = arm_len);           // INLET ARM - water only
+      translate([0,0,140]) cylinder(d = head_d, h = head_h);       // drum z 140..204
+      translate([0,0,0]) drop_spout_shell();                       // drop spout
     }
-    translate([0,0,flange_t])
-      cylinder(d = col_bore, h = shank_len+head_base);               // plain column bore
-    translate([0,0,flange_t+shank_len+head_base])
-      cylinder(d = chamber_d, h = head_h-head_base-head_cap_h);      // mechanism chamber
-    translate([0,0,-tail_len-1]) cylinder(d = 13, h = tail_len+flange_t+2);  // inlet waterway
-    translate([0,0,-tail_len])   cylinder(d = tail_d-1, h = 16);     // epoxy bed for brass G1/2 insert
-    spout_channel();
+    translate([-arm_len-2,0,arm_z]) rotate([0,90,0])
+      cylinder(d = arm_bore, h = arm_len+3);                       // arm bore - water only
+    translate([-67,0,arm_z]) rotate([0,90,0])
+      cylinder(d = tail_d-1, h = bed_len);                         // epoxy bed, brass G1/2 insert
+    translate([0,0,arm_z-2]) cylinder(d = arm_bore, h = 148-arm_z+2);  // riser into the chamber
+    translate([0,0,148]) cylinder(d = chamber_d, h = head_h-head_base-head_cap_h);
+    drop_spout_channel();
   }
 }
 
-module tail_boss() {                    // the swap-in tail: through the basin hole,
-  cylinder(d = tail_d+6, h = tail_len); // brass G1/2 insert epoxied in (or sealed
-  translate([0,0,tail_len-2])           // printed boss), back-nut clamps from below
-    cylinder(d = tail_d+6, h = 2);      // like any pillar tap
+module wall_flange() {                  // escutcheon ring; the brass insert's
+  difference() {                        // thread passes through it into the wall
+    cylinder(d = flange_d, h = flange_t);
+    translate([0,0,-1]) cylinder(d = tail_d+1, h = flange_t+2);
+  }
 }
 
 module head_lid() {                     // 1b - service lid: cap + gland + poppet seat ring
@@ -113,17 +113,17 @@ module head_lid() {                     // 1b - service lid: cap + gland + poppe
   }
 }
 
-module spout_shell() {
-  // arc: leaves the head high (beside the seat ring), tips over, points down
-  pts = [[24,0,197],[34,0,208],[48,0,210],[60,0,200],[66,0,178],[66.5,0,160],[66,0,150]];
+module drop_spout_shell() {
+  // drops from the drum top over the basin, like a bib tap
+  pts = [[24,0,197],[36,0,200],[50,0,194],[62,0,160],[66,0,124],[66,0,106]];
   for(i=[0:len(pts)-2])
     hull(){ translate(pts[i]) sphere(d=spout_od);
             translate(pts[i+1]) sphere(d=spout_od); }
-  translate([66,0,140]) cylinder(d = 17, h = 8);                     // aerator boss
+  translate([66,0,98]) cylinder(d = 17, h = 8);                     // aerator boss
 }
 
-module spout_channel() {
-  pts = [[0,0,197],[24,0,197],[34,0,208],[48,0,210],[60,0,200],[66,0,178],[66.5,0,160],[66,0,140]];
+module drop_spout_channel() {
+  pts = [[0,0,197],[24,0,197],[36,0,200],[50,0,194],[62,0,160],[66,0,124],[66,0,100]];
   for(i=[0:len(pts)-2])
     hull(){ translate(pts[i]) sphere(d=spout_id);
             translate(pts[i+1]) sphere(d=spout_id); }
@@ -216,9 +216,9 @@ module assembled() {
 
 module exploded() {
   wet_body();
-  translate([-70,0,150])   flow_limiter();
+  translate([-90,0,150])   flow_limiter();
   translate([75,0,192])    poppet_valve();
-  translate([-80,0,178])   dashpot_kit(dash_short_od, dash_short_h, orifice_short);
+  translate([-100,0,178])  dashpot_kit(dash_short_od, dash_short_h, orifice_short);
   translate([85,0,160])    dashpot_kit(dash_long_od,  dash_long_h,  orifice_long);
   translate([-55,110,0])   rotate([0,0,90]) latch_lever();
   translate([0,0,240])     head_lid();
@@ -242,10 +242,10 @@ else if(mode=="exploded") exploded();
 else printbed();
 
 /* ---------- PRINT NOTES ----------
- 1  wet_body        PETG, 0.2 mm layers, 4 walls, supports for the spout arc
-                    and the tail; epoxy a brass G1/2 tail insert into the
-                    tail boss (epoxy bed is printed for it). The column is
-                    PLAIN - nothing goes inside it.
+ 1  wet_body        PETG, 0.2 mm layers, 4 walls, supports for the drop
+                    spout; epoxy a brass G1/2 MALE insert into the arm's
+                    rear bed (the bed bore is printed for it). The arm is
+                    PLAIN - water only, nothing goes inside it.
  1b head_lid        Prints beside the body in the same file. Carries the poppet
                     seat ring, the stem gland and the rocker pivot; 3 screws
                     close the head - undo them and the cartridge is on the bench.
@@ -263,8 +263,9 @@ else printbed();
                     The latch lever AND the rocker lever print in this file.
  Bought, not printed: closing spring 12x1.2x45 (~30 N, stands on the limiter
  stem, pushes the disc up against the seat ring), silicone oil 350 cSt,
- brass G1/2 tail insert + back-nut + flexible hose (any plumbing shop, the
- "tap fitting kit"), PTFE tape, O-rings, 3x M3 screws for the lid.
- Fitting = swap the old tap for this one: same basin hole, same 1/2" tail,
- same supply hose. Servicing = 3 screws, one lid, the cartridge lifts out.
+ brass G1/2 male insert (the wall connection - any plumbing shop),
+ PTFE tape, O-rings, 3x M3 screws for the lid.
+ Fitting = screw TapTamer onto the wall outlet in place of the old bib tap:
+ PTFE tape on the insert thread, one spanner, done. No basin hole, no hose,
+ no back-nut. Servicing = 3 screws, one lid, the cartridge lifts out.
  -------------------------------- */

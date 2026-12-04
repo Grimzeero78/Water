@@ -30,21 +30,19 @@ Because TapTamer cannot leave a flow open, the 480 L "left running" case
 becomes impossible by construction; the residual worst case is the single
 self-closing wash.
 
-## Thread and hole sizes (why it actually fits your basin)
+## Thread and hole sizes (why it actually fits your wall outlet)
 
 | Number used | What it is | Source |
 |---|---|---|
-| **G1/2 = 20.955 mm major dia, 14 TPI, 1.814 mm pitch, 18.632 mm minor** | The 1/2" BSP parallel thread - the standard tap tail worldwide. The printed tail bed and the brass insert, back-nut and hose all use this | [Machining Doctor BSPP thread table](https://www.machiningdoctor.com/threadinfo-bspp-new/?tid=4704), [Turn2 Engineering BSP chart](https://turn2engineering.com/charts-and-tables/bsp-thread-chart) |
-| **35 mm basin hole** | The normal kitchen tap hole diameter; basin holes are the same family | [Trade discussion with measurements](https://www.mybuilder.com/questions/v/76697/can-35mm-cartridge-kitchen-tap-replace-a-40mm-cartridge-kitchen-tap) |
-| Tap tail hose **1/2" BSP x M10**, 300-500 mm | The standard flexible connector fitting sold everywhere | [Example listing - 1/2" x M10 flexi](https://pepte.eu/products/1-2-inch-x-m10-50cm-flexi-flexible-kitchen-basin-monobloc-tap-connector-hose-pipe) |
+| **G1/2 = 20.955 mm major dia, 14 TPI, 1.814 mm pitch, 18.632 mm minor** | The 1/2" BSP parallel thread - the standard tap thread worldwide. The printed arm bed and the brass male insert use this, and it is the same thread a wall bib tap screws onto | [Machining Doctor BSPP thread table](https://www.machiningdoctor.com/threadinfo-bspp-new/?tid=4704), [Turn2 Engineering BSP chart](https://turn2engineering.com/charts-and-tables/bsp-thread-chart) |
 | **19 x 12 mm** washer = "1/2 inch" | Standard 1/2" tap/hose washer size, used on the poppet face | [uxcell 19x12x3 washer listing](https://www.amazon.com/uxcell-Rubber-Washers-Thickness-Stainless/dp/B08PTXJLSB), [DANCO 1/2 in. washers](https://www.homedepot.com/p/DANCO-1-2-in-Rubber-Washers-2-Pack-10401/100153745) |
 
 ## The cartridge-in-the-head precedent
 
 | Number used | What it is | Source |
 |---|---|---|
-| **25 / 30 / 35 / 40 mm ceramic cartridges** | Real mixer taps already put the whole valve mechanism in one drop-in cartridge inside the tap head - TapTamer's head cartridge follows the same architecture, just mechanically actuated | [Example cartridge listing, 25/30/35/40 mm](https://www.amazon.com/Ceramic-Cartridge-Replacement-Cartridges-Bathroom/dp/B0H7XHGKSG) |
-| **"Back-nut + top-hat washer" fixing** | How ordinary pillar taps clamp through a basin - TapTamer's fitting steps are identical | [Fitting taps with top-hat washers and brass back nuts](https://www.google.com/search?q=top+hat+washer+brass+back+nut+tap+fitting) |
+| **25 / 30 / 35 / 40 mm ceramic cartridges** | Real mixer taps already put the whole valve mechanism in one drop-in cartridge inside the tap body - TapTamer's body cartridge follows the same architecture, just mechanically actuated | [Example cartridge listing, 25/30/35/40 mm](https://www.amazon.com/Ceramic-Cartridge-Replacement-Cartridges-Bathroom/dp/B0H7XHGKSG) |
+| **Bib tap on a wall outlet** | A wall bib tap is one threaded body screwed onto the outlet elbow - TapTamer swaps onto exactly that joint with its G1/2 male insert | BSP outlet/thread practice per the charts above |
 
 ## The dashpot oil
 

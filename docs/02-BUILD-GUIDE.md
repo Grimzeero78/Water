@@ -14,25 +14,25 @@ Seven phases, in the order a real plumber would do them. Each phase ends with a
 **2-3 hours** plus one day of printing and one night of epoxy cure. No machining,
 no lathe, no special tools: if you can change a tap washer, you can build this.
 
-Realism note: TapTamer copies the architecture of a real pillar tap. Water comes
-from the **wall supply**, through an **isolating (angle) valve** and a **braided
-flexible hose** to the tap's **G1/2 tail**, exactly like the tap you have now.
-The only difference is what sits inside the head: instead of one washer-on-a-spindle,
-there are two valves in series and two oil dashpots that close the water for you.
+Realism note: TapTamer replaces a **wall bib tap** - the chrome tap screwed
+into the wall outlet above the basin or sink. It mounts the same way: a
+**brass G1/2 male insert** epoxied into the body's arm screws onto the **wall
+outlet**, with a **flange ring** covering the joint - exactly like the tap you
+have now. The only difference is what sits inside the body: instead of one
+washer-on-a-spindle, there are two valves in series and two oil dashpots that
+close the water for you.
 
 ---
 
 ## Phase 0 - Shop once (one trip, about 15 minutes in the shops)
 
-**Plumbing aisle** (any hardware shop - ask for *"parts for a 1/2-inch pillar tap"*):
+**Plumbing aisle** (any hardware shop - ask for *"parts for a wall tap / bib tap"*):
 
 | Item | Exact spec | Qty |
 |---|---|---|
-| Brass tail insert | G1/2 (1/2" BSP) brass insert, or a short 1/2" brass tank-connector tail | 1 |
-| Tap fixing kit | 1/2" **brass back-nut + top-hat (C) washer** | 1 kit |
-| Isolating valve | **1/2" x 1/2" angle valve** (quarter-turn, chrome) - skip if one is already under your basin | 1 |
-| Flexible hose | **1/2" BSP x M10 braided tap connector**, 300-500 mm - or reuse the hose already on your old tap | 1 |
-| Tap washers | 19 mm OD x 12 mm ID (the standard 1/2" washer size) | 2-3 |
+| Brass male insert | **G1/2 (1/2" BSP) male** brass insert - or a 1/2" BSP male brass hex nipple / tank-connector tail | 1 |
+| Stop-cock check | The gate valve / stop-cock feeding that wall outlet must work; if there is none, fit a 1/2" brass gate valve on the line (PTFE taped) | check |
+| Tap washers | 19 mm OD x 12 mm ID (the standard 1/2" washer size, for the poppet face) | 2-3 |
 | PTFE tape | 12 mm thread tape | 1 roll |
 | Epoxy putty | Potable-water-rated: J-B Weld WaterWeld, PC-Plumbing or equivalent (NSF/WRAS wording on the pack) | 1 stick |
 
@@ -57,7 +57,7 @@ wet parts. Nozzles: standard 0.4 mm.
 
 | STL file | Part | Supports | Notes |
 |---|---|---|---|
-| `1_wet_body.stl` | Tail + flange + **plain column** + head drum + gooseneck spout + the head lid (prints beside the body) | Spout arc, tail | The column is empty on purpose - do not put anything inside it |
+| `1_wet_body.stl` | Wall flange + **inlet arm** + body drum + drop spout + the head lid (prints beside the body) | Drop spout | The arm is empty on purpose - do not put anything inside it |
 | `2_knob.stl` | Dome knob with square socket | No | Ream the square socket crisp |
 | `3_limiter.stl` | Flow limiter: seat ring + needle cone + square drive rod, one piece | No | Light film of silicone grease on the cone seat |
 | `4_poppet.stl` | Poppet disc + tube stem + flange | No | Face the disc with a 19 x 12 mm washer (Phase 3, step 4) |
@@ -70,23 +70,26 @@ head drum or the dashpot tubes. Scrub the parts in warm soapy water and dry them
 
 ---
 
-## Phase 2 - Make the tail a real G1/2 fitting (30 minutes work, overnight cure)
+## Phase 2 - Make the arm a real G1/2 fitting (30 minutes work, overnight cure)
 
-The printed tail gets a solid brass G1/2 insert, so the connection under the
-basin is metal-on-metal, same as a bought tap. G 1/2 measures **20.955 mm across
-the threads, 14 threads per inch (pitch 1.814 mm)** - the thread your back-nut
-and braided hose already expect.
+The printed arm gets a solid brass G1/2 **male** insert, so the connection to
+the wall outlet is metal-on-metal, same as a bought bib tap. G 1/2 measures
+**20.955 mm across the threads, 14 threads per inch (pitch 1.814 mm)** - the
+thread every wall outlet already has.
 
-1. Dry-fit the brass insert into the tail's printed bed. It should bottom out
-   with the G1/2 thread facing down, ready to receive the back-nut.
+1. Dry-fit the brass insert into the arm's rear bed. It should bottom out
+   with the G1/2 male thread facing **backwards**, ready to screw into the
+   wall outlet through the flange ring.
 2. Knead the epoxy putty until one uniform colour. Push it into the bed and
    around the insert; squeeze out the excess; smooth the seam with a wet finger.
-3. Align the insert square to the tail so the fitted tap points straight up.
+3. Align the insert square to the arm so the fitted tap's spout points
+   straight down.
 4. Leave it to cure **24 hours** before it touches water (most putties: handle
    in 1 hour, full cure overnight - check your pack).
 
 **Check:** the insert does not twist when you try to turn it with a spanner,
-and the G1/2 thread runs clean when you test-thread the back-nut onto it.
+and the G1/2 thread runs clean when you test-thread it into the wall outlet
+(or a spare 1/2" nut).
 
 ---
 
@@ -119,42 +122,41 @@ This is the whole mechanism, on your bench:
 * Press the knob down - the poppet lifts, and it springs straight back up.
 * Pull the knob up - the latch catches and holds it; after a few minutes (or if
   you nudge the long dashpot's piston) the latch releases and the poppet drops shut.
-* Look down the open tail: the column is empty except the limiter's stem above it.
-  Nothing but water ever travels down there.
+* Look into the arm bore and the riser: empty water tubes. Nothing but water
+  ever travels through them.
 
 ---
 
-## Phase 4 - Fit it - swap the old tap (10-15 minutes)
+## Phase 4 - Fit it - swap the old wall tap (10-15 minutes)
 
-It is a complete replacement tap, so fitting is exactly what your old tap went
-through, using the same parts sold in every plumbing aisle:
+TapTamer replaces a wall bib tap, so fitting is exactly what the old tap went
+through - minus the hose:
 
 ![The three fitting steps](../guide-assets/d3_install.png)
 
-1. **Isolate the water**: close the angle valve under the basin (or the stop-cock).
-   Open the old tap to release pressure in the pipe.
-2. Unhook the old tap's flexible hose from the tail, undo its **back-nut** under
-   the basin (basin wrench for tight corners), lift the old tap out. Bucket + cloth
-   for the dribble.
-3. (If there is no angle valve yet, fit your 1/2" x 1/2" one on the supply pipe now -
-   PTFE tape on the thread. This is also what makes future servicing a 2-minute job.)
-4. Feed TapTamer's G1/2 tail through the **same 35 mm basin hole**.
-5. Under the basin: slide on the **top-hat washer**, then the **brass back-nut**;
-   tighten with a spanner - hand-tight plus a quarter turn, no more.
-6. PTFE tape on the tail thread, connect the **braided hose** (1/2" BSP x M10) to
-   the tail, other end to the angle valve. Hand-tight plus a quarter turn.
+1. **Isolate the water**: close the stop-cock (or the gate valve on the line
+   to that outlet). Open the old tap to release pressure.
+2. Unscrew the old bib tap from the wall outlet - spanner on its flat,
+   anti-clockwise. Bucket + cloth for the dribble.
+3. While the outlet is open, brush its threads clean. If there is no working
+   valve upstream, fit a 1/2" brass gate valve on the line now (PTFE tape on
+   its threads) - this is what makes future servicing a 2-minute job.
+4. Check the brass insert is solid in the arm's rear bed (Phase 2 check).
+5. PTFE tape on the insert's male thread: 5-6 wraps, clockwise.
+6. Screw TapTamer onto the wall outlet - hand-tight plus a quarter turn, no
+   more - and align the spout straight down. The flange ring covers the joint.
 7. **Dry test before water**: turn the knob fully back to zero (LOCK) - press and
    pull all you like, nothing may move water. Turn to half - press: you should
    feel the dashpot resistance and see the poppet close by itself in about 8 s.
 
-**Check:** every joint dry after 10 minutes of tissue-paper under it, knob does
-its three gestures, no tools left in the basin.
+**Check:** tissue paper around the wall joint stays dry after 10 minutes, the
+knob does its three gestures, no tools left in the basin.
 
 ---
 
 ## Phase 5 - Commission it (2 minutes)
 
-1. Open the angle valve slowly. Check the base and hose for drips first.
+1. Open the stop-cock slowly. Check the wall joint for drips first.
 2. **Interlock proof**: turn fully to zero, press - nothing may come out. That is
    the safety working: turning alone never opens water.
 3. Turn to about half, press again: water runs and **must close by itself in
@@ -170,10 +172,11 @@ its three gestures, no tools left in the basin.
 
 ## Phase 6 - Service it (once a year, 10 minutes at the sink)
 
-Everything serviceable lives in the head, so servicing is one lid - the wall
-valve, hose and back-nut are never touched.
+Everything serviceable lives in the body, so servicing is one lid - the
+stop-cock, the wall joint and the arm are never touched.
 
-1. Close the **angle valve** under the basin (that is what it is for).
+1. Close the **stop-cock** (or the gate valve on that outlet) - that is what
+   it is for.
 2. Undo the **3 x M3 lid screws**, lift the whole cartridge onto a cloth.
 3. Hold each dashpot over a jar, pull its piston out, pour the old oil away.
 4. Refill both tubes with fresh **350 cSt silicone oil**, refit pistons with the
@@ -181,7 +184,7 @@ valve, hose and back-nut are never touched.
 5. If the poppet's washer face looks flattened or cut, press in a fresh
    **19 x 12 mm** washer.
 6. One drop of silicone grease on the limiter cone seat and the poppet stem.
-7. Drop the cartridge back in, drive the 3 screws, open the angle valve.
+7. Drop the cartridge back in, drive the 3 screws, open the stop-cock.
 
 **Check:** press-rinse closes in ~8 s, pull-wash in ~3 min (Phase 5, steps 3-4
 again if the times drifted), and tissue paper under every joint stays dry.
@@ -196,8 +199,8 @@ again if the times drifted), and tissue paper under every joint stays dry.
 | Rinse closes in 2 s | Short dashpot orifice too wide | Plug with a touch of melted filament, re-drill ~1.8 mm |
 | Wash runs past 3 min | Long dashpot orifice too wide | Same, target ~1.1 mm |
 | Knob turns but limit does not change | Square socket worn | Ream the socket, or print the knob again at 100.3% X/Y |
-| Drip at the tail/back-nut | PTFE tape insufficient or back-nut loose | Re-tape (5-6 wraps, clockwise), re-tighten a quarter turn |
-| No water at all, ever | Supply angle valve closed, or you are still in LOCK | Check under the basin; turn the knob off zero |
+| Drip at the wall joint | PTFE tape insufficient or joint not tight | Re-tape (5-6 wraps, clockwise), tighten a quarter turn more |
+| No water at all, ever | Stop-cock closed, or you are still in LOCK | Check the supply valve; turn the knob off zero |
 
 ## Numbers worth knowing when you test
 

@@ -9,10 +9,10 @@
 
 ## The one-sentence version
 
-TapTamer is a complete replacement pillar tap that looks and fits like a normal
-tap, but the whole mechanism - two valves in series, two oil dashpots and a
-latch - lives in **one cartridge inside the head**, so the tap can never be left
-running and fitting it is just swapping the old tap.
+TapTamer is a complete replacement wall tap that looks and fits like the bib
+tap it replaces, but the whole mechanism - two valves in series, two oil
+dashpots and a latch - lives in **one cartridge inside the body**, so the tap
+can never be left running and fitting it is one threaded swap on the wall.
 
 ## Why two valves instead of one
 
@@ -21,11 +21,11 @@ a human closes it. TapTamer puts **two valves in series** (one after the other
 in the water path), and this is the heart of the safety:
 
 ```
-WALL supply -> angle valve -> braided hose -> G1/2 tail
-       -> plain column (just a tube)
+WALL outlet -> brass G1/2 male insert -> inlet arm (just a tube)
+       -> up the riser into the body drum
        -> VALVE 1: flow limiter  <- your TURN only sets this
        -> VALVE 2: spring poppet <- press / pull moves this; spring closes it
-       -> spout + aerator
+       -> drop spout + aerator
 ```
 
 * **Valve 1 - the flow limiter.** A needle cone on a seat. Turning the knob
@@ -43,13 +43,14 @@ spring-closed. To get water you must *press* or *pull* - actions that end.
 
 ## Where the water comes from
 
-Water does not appear at the tap - it comes **from the wall**. In the simulator
-the ghost view (default) shows the whole route: a supply pipe out of the wall,
-an **angle valve** (the small valve with the red handle that isolates the supply
-for servicing), a **braided flexible hose**, and the **G1/2 tail** through the
-basin hole, clamped by a **back-nut and top-hat washer** from below. Press
-**E** (explode) and you can lift the tap out while the valve, hose and back-nut
-stay put - exactly how a real tap swap goes.
+Water does not appear at the tap - it comes **from the wall**. TapTamer screws
+straight onto the **wall outlet** (the threaded elbow in the tile) exactly
+where the old bib tap sat: a **brass G1/2 male insert** epoxied into the arm's
+rear bed, the **flange ring** covering the joint, and one horizontal **inlet
+arm** - just a water tube - carrying water to the body. In the simulator the
+ghost view (default) shows the whole route. Press **E** (explode) and the tap
+lifts off the wall while the outlet stays behind: nothing hides inside the
+wall, and nothing hides inside the arm but water.
 
 ## The three actions
 
@@ -64,18 +65,18 @@ stay put - exactly how a real tap swap goes.
 Pressing or pulling while water is running simply closes the tap - there is no
 way to start a second timer on top of a running one.
 
-## The head cartridge - everything on top, nothing in the column
+## The body cartridge - everything in the drum, nothing in any pipe
 
 Real mixer taps already work this way: the industry-standard ceramic cartridge
-(25 / 30 / 35 / 40 mm) is one drop-in block inside the tap head, and a kitchen
-tap hole is normally 35 mm. TapTamer copies that architecture with its own
-mechanical cartridge:
+(25 / 30 / 35 / 40 mm) is one drop-in block inside the tap body. TapTamer
+copies that architecture with its own mechanical cartridge, mounted in the
+body drum that sits at the end of the wall arm:
 
 ![Exploded view - side](images/exploded-side.png)
 
 | Part (see EXPLODE labels) | Job |
 |---|---|
-| Head drum | The cartridge shell - 54 mm diameter, bolted to the column top |
+| Body drum | The cartridge shell - 54 mm diameter, at the end of the inlet arm |
 | Service lid | Carries the poppet seat ring + stem gland; 3 screws and the cartridge is on the bench |
 | Flow limiter (seat + needle cone) | Your turn - sets the maximum rate |
 | Drive shaft | Square rod: knob -> limiter. Carries turn only |
@@ -85,12 +86,13 @@ mechanical cartridge:
 | Latch | Holds the pull-wash open until the long dashpot bleeds out |
 | Rocker | Converts a press-down into a disc lift |
 
-The column below is a **plain water tube** - a 16 mm bore with nothing inside
-it. There is nothing to assemble down there, nothing to go wrong down there,
-and nothing hanging on the outside of the pipe.
+The inlet arm from the wall is a **plain water tube** - a 13 mm bore with
+nothing inside it, and the riser into the drum is the same. There is nothing
+to assemble in any pipe, nothing to go wrong in any pipe, and nothing hidden
+inside the wall.
 
 The simulator's ghost view, running a wash - the whole cartridge is visible
-inside the head, the column stays empty:
+inside the body, the arm and riser stay empty water tubes:
 
 ![Ghost view of the head cartridge](../guide-assets/d1_cutaway.png)
 
