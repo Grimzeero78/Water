@@ -193,7 +193,8 @@
 </div>
 
 <div class="legend" id="legend">
-  <h4>INSIDE THE HEAD (GHOST VIEW) - TWO VALVES IN SERIES, ONE CARTRIDGE</h4>
+  <h4>GHOST VIEW - WATER FROM THE WALL, MECHANISM IN THE HEAD</h4>
+  <div class="lg"><span class="dot" style="background:#b08d57"></span>Supply: wall pipe &gt; angle valve &gt; braided hose &gt; G1/2 tail</div>
   <div class="lg"><span class="dot" style="background:#8fa0b5"></span>Plain column - just a water tube, nothing inside</div>
   <div class="lg"><span class="dot" style="background:#2f8f83"></span>Flow limiter - your turn sets how much may pass</div>
   <div class="lg"><span class="dot" style="background:#aab3bd"></span>Poppet valve + spring - the real open/close</div>
@@ -331,35 +332,71 @@ var waterFloor=new THREE.Mesh(new THREE.PlaneGeometry(35.4,25.4),
   new THREE.MeshStandardMaterial({color:0x2c5a78,transparent:true,opacity:0.55,roughness:0.1}));
 waterFloor.rotation.x=-Math.PI/2; waterFloor.position.set(0,0.1,1); scene.add(waterFloor);
 
+/* ------- the supply: water comes from the WALL, not from nowhere -------
+   wall stub -> isolating (angle) valve -> braided flexible hose -> G1/2 tail.
+   The hose and valve stay put when the tap lifts out - exactly like real plumbing. */
+var supply=new THREE.Group(); scene.add(supply);
+var wallStub=new THREE.Mesh(new THREE.CylinderGeometry(0.75,0.75,12.5,16),M.chrome);
+wallStub.rotation.x=Math.PI/2; wallStub.position.set(-8.5,3.0,-27.6); supply.add(wallStub);
+var escutch=new THREE.Mesh(new THREE.CylinderGeometry(1.35,1.35,0.5,20),M.chrome);
+escutch.rotation.x=Math.PI/2; escutch.position.set(-8.5,3.0,-33.6); supply.add(escutch);
+var valveBody=new THREE.Mesh(new THREE.CylinderGeometry(0.85,0.85,1.7,16),M.brass);
+valveBody.rotation.x=Math.PI/2; valveBody.position.set(-8.5,3.0,-20.4); supply.add(valveBody);
+var valveStem=new THREE.Mesh(new THREE.CylinderGeometry(0.18,0.18,0.9,10),M.brass);
+valveStem.position.set(-8.5,3.45,-20.4); supply.add(valveStem);
+var valveHandle=new THREE.Mesh(new THREE.BoxGeometry(1.8,0.28,0.55),M.red);
+valveHandle.position.set(-8.5,3.95,-20.4); supply.add(valveHandle);
+var hoseCurve=new THREE.CatmullRomCurve3([
+  new THREE.Vector3(-8.5,3.0,-19.5),
+  new THREE.Vector3(-8.2,3.8,-14.0),
+  new THREE.Vector3(-4.2,1.0,-9.2),
+  new THREE.Vector3(0.0,-4.5,-6.2)
+]);
+var hoseTube=new THREE.Mesh(new THREE.TubeGeometry(hoseCurve,40,0.42,12,false),M.steel);
+supply.add(hoseTube);
+var topHat=new THREE.Mesh(new THREE.CylinderGeometry(1.55,1.3,0.5,18),M.dark);
+topHat.position.set(0,-1.15,-6.2); supply.add(topHat);            // C-washer under the basin floor
+var backNut=new THREE.Mesh(new THREE.CylinderGeometry(1.45,1.45,0.75,6),M.brass);
+backNut.position.set(0,-2.0,-6.2); supply.add(backNut);           // hex brass back-nut clamps the tap
+var supplyWater=new THREE.Group(); scene.add(supplyWater);        // ghost view: the water path from the wall
+var stubWater=new THREE.Mesh(new THREE.CylinderGeometry(0.34,0.34,12.0,10),M.waterCore);
+stubWater.rotation.x=Math.PI/2; stubWater.position.set(-8.5,3.0,-27.2); supplyWater.add(stubWater);
+var hoseWater=new THREE.Mesh(new THREE.TubeGeometry(hoseCurve,40,0.22,10,false),M.waterCore);
+supplyWater.add(hoseWater);
+
 /* ------- the tap: plain column below, ALL mechanism in one head ------- */
 var TAPZ=-6.2;                                   // spout mouth lands over the basin
 var tap=new THREE.Group(); tap.position.set(0,0,TAPZ); scene.add(tap);
 
 var flange=new THREE.Mesh(new THREE.CylinderGeometry(2.9,3.2,1.0,36),M.chrome);
 flange.position.y=0.5; tap.add(flange);
-var shank=new THREE.Mesh(new THREE.CylinderGeometry(1.6,1.7,13.0,32),M.chrome);
-shank.position.y=7.5; tap.add(shank);                            // 1.0 .. 14.0  PLAIN pipe
-var head=new THREE.Mesh(new THREE.CylinderGeometry(2.7,2.2,5.6,36),M.chrome);
-head.position.y=16.8; tap.add(head);                             // 14.0 .. 19.6  mechanism head
-var headCap=new THREE.Mesh(new THREE.CylinderGeometry(2.85,2.7,0.4,36),M.chrome);
-headCap.position.y=19.8; tap.add(headCap);                       // 19.6 .. 20.0  service lid
+var tail=new THREE.Mesh(new THREE.CylinderGeometry(1.15,1.15,5.6,28),M.chrome);
+tail.position.y=-1.8; tap.add(tail);                             // -4.6 .. 1.0  G1/2 tail through the basin hole
+var tailInsert=new THREE.Mesh(new THREE.CylinderGeometry(0.95,0.95,0.7,20),M.brass);
+tailInsert.position.y=-4.25; tap.add(tailInsert);                // brass G1/2 insert epoxied into the tail bed
+var shank=new THREE.Mesh(new THREE.CylinderGeometry(1.6,1.7,12.4,32),M.chrome);
+shank.position.y=7.2; tap.add(shank);                            // 1.0 .. 13.4  PLAIN pipe - water only, nothing else
+var head=new THREE.Mesh(new THREE.CylinderGeometry(3.1,2.5,6.2,36),M.chrome);
+head.position.y=17.0; tap.add(head);                             // 13.4 .. 20.6  the whole mechanism lives in here
+var headCap=new THREE.Mesh(new THREE.CylinderGeometry(3.25,3.1,0.4,36),M.chrome);
+headCap.position.y=20.8; tap.add(headCap);                       // 20.6 .. 21.0  service lid
 
 // gooseneck spout: leaves the head high and arches over the basin
 var spoutCurve=new THREE.CatmullRomCurve3([
-  new THREE.Vector3(0,18.6,2.3),
-  new THREE.Vector3(0,19.9,3.3),
-  new THREE.Vector3(0,20.1,5.6),
-  new THREE.Vector3(0,18.9,7.1),
-  new THREE.Vector3(0,17.0,7.55),
-  new THREE.Vector3(0,15.5,7.6)
+  new THREE.Vector3(0,19.4,2.3),
+  new THREE.Vector3(0,20.6,3.3),
+  new THREE.Vector3(0,20.8,5.6),
+  new THREE.Vector3(0,19.6,7.1),
+  new THREE.Vector3(0,17.6,7.55),
+  new THREE.Vector3(0,16.0,7.6)
 ]);
 var spoutTube=new THREE.Mesh(new THREE.TubeGeometry(spoutCurve,40,0.92,16,false),M.chrome);
 tap.add(spoutTube);
 var aerRing=new THREE.Mesh(new THREE.CylinderGeometry(1.0,0.85,0.55,20),M.chrome);
-aerRing.position.set(0,15.2,7.6); tap.add(aerRing);
+aerRing.position.set(0,15.7,7.6); tap.add(aerRing);
 
 // the one control - a round knob on top of the tap head
-var knob=new THREE.Group(); knob.position.set(0,20.0,0); tap.add(knob);
+var knob=new THREE.Group(); knob.position.set(0,21.0,0); tap.add(knob);
 var collar=new THREE.Mesh(new THREE.CylinderGeometry(1.95,2.1,0.55,32),M.chrome);
 collar.position.y=0.27; knob.add(collar);
 var dome=new THREE.Mesh(new THREE.SphereGeometry(1.9,32,18,0,Math.PI*2,0,Math.PI/2),M.chrome);
@@ -379,31 +416,33 @@ var hit=new THREE.Mesh(new THREE.SphereGeometry(2.45,12,10),
   new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}));
 hit.position.y=1.0; knob.add(hit);
 
-var housings=[flange,shank,head,headCap,spoutTube,aerRing,collar,dome,marker,kstem];
+var housings=[flange,shank,head,headCap,spoutTube,aerRing,collar,dome,marker,kstem,tail];
 for(var hr=0;hr<10;hr++) housings.push(knob.children[4+hr]);      // ribs ghost too
 
 /* -------- internal mechanism (ghost view): ONE head cartridge -------- */
 var mech=new THREE.Group(); tap.add(mech);
 
-// water path: PLAIN column - just a tube, nothing inside it
-var waterway=new THREE.Mesh(new THREE.CylinderGeometry(0.8,0.8,13.2,14),M.water);
-waterway.position.set(0,7.6,0); mech.add(waterway);              // 1.0 .. 14.2 - plain pipe
+// water path: PLAIN column - just a tube, nothing inside it - plus the tail below
+var waterway=new THREE.Mesh(new THREE.CylinderGeometry(0.62,0.62,12.4,14),M.water);
+waterway.position.set(0,7.2,0); mech.add(waterway);              // 1.0 .. 13.4 - plain pipe, water only
+var tailWater=new THREE.Mesh(new THREE.CylinderGeometry(0.5,0.5,5.4,12),M.water);
+tailWater.position.set(0,-1.8,0); mech.add(tailWater);           // water inside the G1/2 tail
 
-// VALVE 1 - flow limiter in the head base (your turn)
+// VALVE 1 - flow limiter on the head chamber floor (your turn)
 var limSeat=new THREE.Mesh(new THREE.TorusGeometry(0.95,0.11,10,26),M.brass);
-limSeat.rotation.x=Math.PI/2; limSeat.position.set(0,14.9,0); mech.add(limSeat);
-var limiter=new THREE.Group(); limiter.position.set(0,15.5,0); mech.add(limiter);
+limSeat.rotation.x=Math.PI/2; limSeat.position.set(0,14.1,0); mech.add(limSeat);
+var limiter=new THREE.Group(); limiter.position.set(0,14.7,0); mech.add(limiter);
 var limCone=new THREE.Mesh(new THREE.CylinderGeometry(0.2,0.6,1.5,16),M.gear);
 limiter.add(limCone);
 var limSlot=new THREE.Mesh(new THREE.BoxGeometry(1.0,0.12,0.2),M.gear);
 limSlot.position.y=0.7; limiter.add(limSlot);
-var driveShaft=new THREE.Mesh(new THREE.CylinderGeometry(0.3,0.3,4.4,10),M.steel);
-driveShaft.position.set(0,17.9,0); mech.add(driveShaft);         // cone up through the poppet into the knob
+var driveShaft=new THREE.Mesh(new THREE.CylinderGeometry(0.3,0.3,6.2,10),M.steel);
+driveShaft.position.set(0,18.5,0); mech.add(driveShaft);         // cone up through the poppet into the knob
 
 // VALVE 2 - poppet + closing spring (press / pull)
 var seat=new THREE.Mesh(new THREE.TorusGeometry(0.98,0.12,10,26),M.brass);
-seat.rotation.x=Math.PI/2; seat.position.set(0,16.35,0); mech.add(seat);
-var poppet=new THREE.Group(); poppet.position.set(0,16.6,0); mech.add(poppet);
+seat.rotation.x=Math.PI/2; seat.position.set(0,16.15,0); mech.add(seat);
+var poppet=new THREE.Group(); poppet.position.set(0,16.4,0); mech.add(poppet);
 var stem=new THREE.Mesh(new THREE.CylinderGeometry(0.5,0.5,1.9,12),M.steel);
 stem.position.y=1.2; poppet.add(stem);
 var collar2=new THREE.Mesh(new THREE.CylinderGeometry(0.62,0.62,0.18,12),M.steel);
@@ -412,25 +451,25 @@ var disc=new THREE.Mesh(new THREE.CylinderGeometry(1.02,1.02,0.26,20),M.steel);
 disc.position.y=0; poppet.add(disc);
 var sprPts=[];
 for(var s=0;s<=4.6*2*Math.PI;s+=0.2){
-  sprPts.push(new THREE.Vector3(0.62*Math.cos(s),18.75-(s/(4.6*2*Math.PI))*1.55,0));
+  sprPts.push(new THREE.Vector3(0.62*Math.cos(s),18.55-(s/(4.6*2*Math.PI))*1.55,0));
 }
 var closeSpring=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(sprPts),200,0.06,6,false),M.steel);
 mech.add(closeSpring);
 
 // short dashpot - bleeds a press rinse shut in ~8 s
 var dashBody=new THREE.Mesh(new THREE.CylinderGeometry(0.66,0.66,2.0,20),M.glassy);
-dashBody.position.set(-1.5,18.0,0); mech.add(dashBody);
+dashBody.position.set(-1.6,17.8,0); mech.add(dashBody);
 var dashPlunger=new THREE.Mesh(new THREE.CylinderGeometry(0.54,0.54,0.5,20),M.gold);
-dashPlunger.position.set(-1.5,17.5,0); mech.add(dashPlunger);
+dashPlunger.position.set(-1.6,17.3,0); mech.add(dashPlunger);
 
 // long dashpot - bleeds a 3-minute wash shut at zero
 var washBody=new THREE.Mesh(new THREE.CylinderGeometry(0.72,0.72,3.2,20),M.glassy);
-washBody.position.set(1.5,16.7,0); mech.add(washBody);
+washBody.position.set(1.6,16.5,0); mech.add(washBody);
 var washPlunger=new THREE.Mesh(new THREE.CylinderGeometry(0.6,0.6,0.5,20),M.gold2);
-washPlunger.position.set(1.5,15.8,0); mech.add(washPlunger);
+washPlunger.position.set(1.6,15.6,0); mech.add(washPlunger);
 
 // latch - holds the pull-wash open
-var latch=new THREE.Group(); latch.position.set(-0.9,17.88,0); mech.add(latch);
+var latch=new THREE.Group(); latch.position.set(-1.0,17.68,0); mech.add(latch);
 var lArm=new THREE.Mesh(new THREE.BoxGeometry(1.7,0.14,0.3),M.red); lArm.position.x=0.7; latch.add(lArm);
 var lHook=new THREE.Mesh(new THREE.BoxGeometry(0.28,0.4,0.3),M.red); lHook.position.set(1.5,-0.2,0); latch.add(lHook);
 var lTail=new THREE.Mesh(new THREE.BoxGeometry(0.26,0.6,0.28),M.red); lTail.position.set(-0.15,0.35,0); latch.add(lTail);
@@ -438,7 +477,7 @@ var lTail=new THREE.Mesh(new THREE.BoxGeometry(0.26,0.6,0.28),M.red); lTail.posi
 // pulsing "use me" ring around the knob
 var pulseRing=new THREE.Mesh(new THREE.TorusGeometry(2.5,0.08,10,48),
   new THREE.MeshBasicMaterial({color:0x4db8ff,transparent:true,opacity:0.8}));
-pulseRing.rotation.x=Math.PI/2; pulseRing.position.set(0,20.15,0); tap.add(pulseRing);
+pulseRing.rotation.x=Math.PI/2; pulseRing.position.set(0,21.15,0); tap.add(pulseRing);
 
 /* ---------------- EXPLODE view: pull the whole model apart ----------------
    Pure display state - explode never touches water numbers, timers or valves.
@@ -446,14 +485,17 @@ pulseRing.rotation.x=Math.PI/2; pulseRing.position.set(0,20.15,0); tap.add(pulse
    offset added where they are animated; everything else rides the EXP table. */
 var EXP=[
   [flange,      0, -2.2],
+  [tail,        0, -3.2],
+  [tailInsert,  0, -4.2],
   [shank,       0, -2.0],
   [waterway,    0, -2.0],
+  [tailWater,   0, -3.2],
   [head,        0,  0.8],
   [spoutTube,   0,  2.2],
   [aerRing,     0,  2.2],
   [limSeat,     0, -0.6],
-  [limiter,     0, -2.6],
-  [driveShaft,  0, -1.6],
+  [limiter,    -2.8, -1.4],
+  [driveShaft,  0, -1.2],
   [seat,        0,  3.2],
   [closeSpring, 0,  2.6],
   [dashBody,   -3.6,  1.2],
@@ -473,18 +515,23 @@ var expGrp=document.createElement('div'); expGrp.id='expLabels'; document.body.a
 var SVGNS='http://www.w3.org/2000/svg';
 var expSvg=document.createElementNS(SVGNS,'svg'); expSvg.id='expLines'; expGrp.appendChild(expSvg);
 var expLabels=[
-  {t:'KNOB - press / pull / turn',       c:'#d8dde2', o:knob,       dy:3.8},
-  {t:'SERVICE LID - 3 screws',           c:'#d8dde2', o:headCap,    dy:3.0},
-  {t:'SPOUT + AERATOR',                  c:'#d8dde2', o:spoutTube,  dy:2.6},
-  {t:'HEAD DRUM - the cartridge',        c:'#d8dde2', o:head,       dy:2.8},
-  {t:'POPPET + SPRING - the valve',      c:'#aab3bd', o:poppet,     dy:2.6},
-  {t:'SHORT DASHPOT - 8 s rinse',        c:'#d4a017', o:dashBody,   dy:2.0},
-  {t:'LONG DASHPOT - 3 min wash',        c:'#b98a2f', o:washBody,   dy:2.4},
-  {t:'LATCH - holds the wash open',      c:'#cc4444', o:latch,      dy:2.0},
-  {t:'FLOW LIMITER - your turn',         c:'#2f8f83', o:limiter,    dy:-2.6},
-  {t:'DRIVE SHAFT - turn only',          c:'#aab3bd', o:driveShaft, dy:-2.4},
-  {t:'PLAIN COLUMN - water tube',        c:'#8fa0b5', o:shank,      dy:-2.6},
-  {t:'FLANGE + G1/2 TAIL',               c:'#b08d57', o:flange,     dy:2.4}
+  {t:'KNOB - press / pull / turn',         c:'#d8dde2', o:knob,       dy:3.8},
+  {t:'SERVICE LID - 3 screws',             c:'#d8dde2', o:headCap,    dy:3.0},
+  {t:'SPOUT + AERATOR',                    c:'#d8dde2', o:spoutTube,  dy:2.6},
+  {t:'HEAD DRUM - the cartridge',          c:'#d8dde2', o:head,       dy:2.8},
+  {t:'POPPET + SPRING - the valve',        c:'#aab3bd', o:poppet,     dy:2.6},
+  {t:'SHORT DASHPOT - 8 s rinse',          c:'#d4a017', o:dashBody,   dy:2.0},
+  {t:'LONG DASHPOT - 3 min wash',          c:'#b98a2f', o:washBody,   dy:2.4},
+  {t:'LATCH - holds the wash open',        c:'#cc4444', o:latch,      dy:2.0},
+  {t:'FLOW LIMITER - your turn',           c:'#2f8f83', o:limiter,    dy:0.6},
+  {t:'DRIVE SHAFT - turn only',            c:'#aab3bd', o:driveShaft, dy:-1.8},
+  {t:'PLAIN COLUMN - water tube',          c:'#8fa0b5', o:shank,      dy:-2.6},
+  {t:'FLANGE - sits on the basin',         c:'#b08d57', o:flange,     dy:0.8},
+  {t:'TAIL - G1/2 brass insert',           c:'#b08d57', o:tailInsert, dy:-1.2},
+  {t:'BACK-NUT + WASHER - clamps tap',     c:'#b08d57', o:backNut,    dy:1.2},
+  {t:'BRAIDED HOSE - 1/2" x M10',          c:'#aab3bd', o:hoseTube,   dy:0.8},
+  {t:'ANGLE VALVE - isolate supply',       c:'#b08d57', o:valveBody,  dy:1.4},
+  {t:'SUPPLY PIPE - from the wall',        c:'#8fa0b5', o:wallStub,   dy:1.0}
 ];
 expLabels.forEach(function(L){
   var d=document.createElement('div'); d.className='explabel L'; L.el=d;
@@ -524,14 +571,14 @@ function setExplode(on){
 
 /* ---------------- water stream ---------------- */
 var streamGrp=new THREE.Group(); scene.add(streamGrp);
-var stream=new THREE.Mesh(new THREE.CylinderGeometry(0.55,0.68,14.6,16,1,true),M.water);
-stream.position.set(0,7.55,1.4); streamGrp.add(stream);
-var core=new THREE.Mesh(new THREE.CylinderGeometry(0.34,0.44,14.6,12,1,true),M.waterCore);
-core.position.set(0,7.55,1.4); streamGrp.add(core);
+var stream=new THREE.Mesh(new THREE.CylinderGeometry(0.55,0.68,15.0,16,1,true),M.water);
+stream.position.set(0,7.9,7.6); streamGrp.add(stream);
+var core=new THREE.Mesh(new THREE.CylinderGeometry(0.34,0.44,15.0,12,1,true),M.waterCore);
+core.position.set(0,7.9,7.6); streamGrp.add(core);
 var ripples=[];
 for(var ri=0;ri<3;ri++){
   var ring=new THREE.Mesh(new THREE.TorusGeometry(0.8,0.06,8,30),M.water);
-  ring.rotation.x=Math.PI/2; ring.position.set(0,0.35,1.4); ring.userData.ph=ri/3; streamGrp.add(ring); ripples.push(ring);
+  ring.rotation.x=Math.PI/2; ring.position.set(0,0.35,7.6); ring.userData.ph=ri/3; streamGrp.add(ring); ripples.push(ring);
 }
 streamGrp.visible=false;
 
@@ -539,7 +586,10 @@ streamGrp.visible=false;
 function applyXray(){
   housings.forEach(function(m){ m.material=S.xray?M.ghost:M.chrome; });
   marker.material=S.xray?M.ghost:M.red;
+  tailInsert.material=S.xray?M.ghost:M.brass;
   mech.visible=S.xray;
+  supplyWater.visible=S.xray;
+  counter.material=S.xray?M.ghost:M.wood;   // see under the basin in ghost view
   document.getElementById('legend').style.display=S.xray?'block':'none';
   document.getElementById('bXray').textContent=S.xray?'SHELL: GHOST':'SHELL: SOLID';
   document.getElementById('bXray').classList.toggle('on',S.xray);
@@ -800,17 +850,17 @@ function animate(now){
   var rotT=S.frac*1.5*Math.PI*2;
   S.knobRot+=(rotT-S.knobRot)*Math.min(1,12*dt);
 
-  knob.position.y=20.0+0.9*S.pulled-0.5*S.pressed+9.5*S.explode;
+  knob.position.y=21.0+0.9*S.pulled-0.5*S.pressed+9.5*S.explode;
   knob.rotation.y=S.knobRot;
   limiter.rotation.y=S.knobRot*1.2;
   driveShaft.rotation.y=S.knobRot;
-  poppet.position.y=16.6+S.valveOpen*0.55+3.6*S.explode;
+  poppet.position.y=16.4+S.valveOpen*0.55+3.6*S.explode;
   closeSpring.scale.y=1-0.2*S.valveOpen;
-  dashPlunger.position.y=17.5+S.valveOpen*0.7+1.2*S.explode;
-  dashPlunger.position.x=-1.5-2.2*S.explode;
+  dashPlunger.position.y=17.3+S.valveOpen*0.7+1.2*S.explode;
+  dashPlunger.position.x=-1.6-2.2*S.explode;
   var wFrac=(S.mode==='wash')?S.remaining/S.totalWash:0;
-  washPlunger.position.y=15.8+S.pulled*1.2-(S.pulled?wFrac*1.6:0)-0.4*S.explode;
-  washPlunger.position.x=1.5+2.2*S.explode;
+  washPlunger.position.y=15.6+S.pulled*1.2-(S.pulled?wFrac*1.6:0)-0.4*S.explode;
+  washPlunger.position.x=1.6+2.2*S.explode;
   latch.rotation.z+=(((S.mode==='wash')?0:0.55)-latch.rotation.z)*Math.min(1,16*dt);
 
   // water stream (hidden while exploded - it is a cutaway view)
@@ -875,7 +925,7 @@ function animate(now){
     tip.style.display=show?'block':'none';
     if(show){
       tap.updateWorldMatrix(true,false);
-      tipV.set(0,23.7,0); tap.localToWorld(tipV); tipV.project(camera);
+      tipV.set(0,24.7,0); tap.localToWorld(tipV); tipV.project(camera);
       tip.style.left=((tipV.x*0.5+0.5)*window.innerWidth)+'px';
       tip.style.top=((-tipV.y*0.5+0.5)*window.innerHeight)+'px';
     }

@@ -21,7 +21,8 @@ a human closes it. TapTamer puts **two valves in series** (one after the other
 in the water path), and this is the heart of the safety:
 
 ```
-supply -> G1/2 tail -> plain column (just a tube)
+WALL supply -> angle valve -> braided hose -> G1/2 tail
+       -> plain column (just a tube)
        -> VALVE 1: flow limiter  <- your TURN only sets this
        -> VALVE 2: spring poppet <- press / pull moves this; spring closes it
        -> spout + aerator
@@ -39,6 +40,16 @@ supply -> G1/2 tail -> plain column (just a tube)
 The two together are the interlock: even if someone turns the knob fully open
 and walks away, no water comes out, because the poppet behind it is still
 spring-closed. To get water you must *press* or *pull* - actions that end.
+
+## Where the water comes from
+
+Water does not appear at the tap - it comes **from the wall**. In the simulator
+the ghost view (default) shows the whole route: a supply pipe out of the wall,
+an **angle valve** (the small valve with the red handle that isolates the supply
+for servicing), a **braided flexible hose**, and the **G1/2 tail** through the
+basin hole, clamped by a **back-nut and top-hat washer** from below. Press
+**E** (explode) and you can lift the tap out while the valve, hose and back-nut
+stay put - exactly how a real tap swap goes.
 
 ## The three actions
 
