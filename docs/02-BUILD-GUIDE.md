@@ -168,6 +168,26 @@ its three gestures, no tools left in the basin.
 
 ---
 
+## Phase 6 - Service it (once a year, 10 minutes at the sink)
+
+Everything serviceable lives in the head, so servicing is one lid - the wall
+valve, hose and back-nut are never touched.
+
+1. Close the **angle valve** under the basin (that is what it is for).
+2. Undo the **3 x M3 lid screws**, lift the whole cartridge onto a cloth.
+3. Hold each dashpot over a jar, pull its piston out, pour the old oil away.
+4. Refill both tubes with fresh **350 cSt silicone oil**, refit pistons with the
+   same tilt trick (no air pocket), cap them.
+5. If the poppet's washer face looks flattened or cut, press in a fresh
+   **19 x 12 mm** washer.
+6. One drop of silicone grease on the limiter cone seat and the poppet stem.
+7. Drop the cartridge back in, drive the 3 screws, open the angle valve.
+
+**Check:** press-rinse closes in ~8 s, pull-wash in ~3 min (Phase 5, steps 3-4
+again if the times drifted), and tissue paper under every joint stays dry.
+
+---
+
 ## Troubleshooting
 
 | Symptom | Cause | Fix |
